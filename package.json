@@ -1,0 +1,43 @@
+{
+  "name": "@thenekros/discord-xp-plus",
+  "version": "1.0.0",
+  "description": "Clon modular de @thenekros/discord-xp con sistemas de Niveles (XP) y Economía, usables juntos o por separado.",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./levels": {
+      "require": "./dist/levels/index.cjs",
+      "import": "./dist/levels/index.js",
+      "types": "./dist/levels/index.d.ts"
+    },
+    "./economy": {
+      "require": "./dist/economy/index.cjs",
+      "import": "./dist/economy/index.js",
+      "types": "./dist/economy/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json",
+    "prepublishOnly": "npm run build",
+    "clean": "rimraf dist"
+  },
+  "keywords": ["discord", "xp", "levels", "economy", "mongoose", "discord.js"],
+  "author": "TheNeKroS",
+  "license": "MIT",
+  "peerDependencies": {
+    "mongoose": ">=6",
+    "discord.js": ">=14"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.0"
+  }
+}
